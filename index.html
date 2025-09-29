@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin | Aplikasi Akademik</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar__logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Akademik</span>
+            </div>
+            <nav class="sidebar__nav">
+                <ul>
+                    <li>
+                        <a href="#" class="nav-link" data-target="beranda">
+                            <i class="fas fa-home"></i>
+                            <span>Beranda</span>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link nav-link--dropdown active" data-target="data">
+                            <i class="fas fa-database"></i>
+                            <span>Data</span>
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </a>
+                        <ul class="dropdown__menu show-menu">
+                            <li><a href="#" class="nav-link nav-link--data active-data" data-target="siswa"><i class="fas fa-user-graduate"></i> Data Siswa</a></li>
+                            <li><a href="#" class="nav-link nav-link--data" data-target="kelas"><i class="fas fa-school"></i> Data Kelas</a></li>
+                            <li><a href="#" class="nav-link nav-link--data" data-target="jurusan"><i class="fas fa-cogs"></i> Data Jurusan</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1 id="page-title" class="topbar__title">Kelola Data Siswa</h1>
+                <div class="topbar__user">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <section class="content-section" id="content-container">
+                <div class="content-item" id="beranda-content">
+                    <div class="card summary-card"><i class="fas fa-users"></i><h3>Total Siswa</h3><p>1,250</p></div>
+                    <div class="card summary-card"><i class="fas fa-chalkboard"></i><h3>Total Kelas</h3><p>45</p></div>
+                    <div class="card summary-card"><i class="fas fa-book"></i><h3>Total Jurusan</h3><p>6</p></div>
+                    <div class="card card--full-width"><h2>Ringkasan Cepat</h2><p>Pilih menu di samping untuk mulai mengelola data.</p></div>
+                </div>
+
+                <div class="content-item active-content" id="siswa-content">
+                    <div class="action-bar">
+                        <button class="btn btn--primary" data-datatype="siswa" data-mode="tambah"><i class="fas fa-plus"></i> Tambah Siswa</button>
+                    </div>
+                    <div class="data-table-container card card--full-width">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>NIS</th>
+                                    <th>Nama Siswa</th>
+                                    <th>Kelas</th>
+                                    <th>Jurusan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-id="1" data-nis="2024001" data-nama="Budi Santoso" data-kelas="X-IPA 1" data-jurusan="MIPA">
+                                    <td>1</td>
+                                    <td>2024001</td>
+                                    <td>Budi Santoso</td>
+                                    <td>X-IPA 1</td>
+                                    <td>MIPA</td>
+                                    <td class="action-cells">
+                                        <button class="btn btn--edit" data-datatype="siswa" data-mode="edit" title="Edit Data"><i class="fas fa-pen"></i></button>
+                                        <button class="btn btn--delete" data-datatype="siswa" title="Hapus Data"><i class="fas fa-trash-alt"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="content-item" id="kelas-content">
+                    <div class="action-bar">
+                        <button class="btn btn--primary" data-datatype="kelas" data-mode="tambah"><i class="fas fa-plus"></i> Tambah Kelas</button>
+                    </div>
+                    <div class="data-table-container card card--full-width">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama Kelas</th>
+                                    <th>Tingkat</th>
+                                    <th>Wali Kelas</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-id="101" data-nama="X-IPA 1" data-tingkat="X" data-wali="Mrs. Rina">
+                                    <td>1</td>
+                                    <td>X-IPA 1</td>
+                                    <td>X</td>
+                                    <td>Mrs. Rina</td>
+                                    <td class="action-cells">
+                                        <button class="btn btn--edit" data-datatype="kelas" data-mode="edit" title="Edit Data"><i class="fas fa-pen"></i></button>
+                                        <button class="btn btn--delete" data-datatype="kelas" title="Hapus Data"><i class="fas fa-trash-alt"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="content-item" id="jurusan-content">
+                    <div class="action-bar">
+                        <button class="btn btn--primary" data-datatype="jurusan" data-mode="tambah"><i class="fas fa-plus"></i> Tambah Jurusan</button>
+                    </div>
+                    <div class="data-table-container card card--full-width">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Kode Jurusan</th>
+                                    <th>Nama Jurusan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-id="A" data-kode="MIPA" data-nama="Matematika dan IPA">
+                                    <td>1</td>
+                                    <td>MIPA</td>
+                                    <td>Matematika dan Ilmu Pengetahuan Alam</td>
+                                    <td class="action-cells">
+                                        <button class="btn btn--edit" data-datatype="jurusan" data-mode="edit" title="Edit Data"><i class="fas fa-pen"></i></button>
+                                        <button class="btn btn--delete" data-datatype="jurusan" title="Hapus Data"><i class="fas fa-trash-alt"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="data-modal" class="modal">
+        <div class="modal__content">
+            <span class="modal__close-btn">&times;</span>
+            <h3 id="modal-title">Tambah Data</h3>
+            <form id="data-form">
+                <div id="form-fields">
+                    </div>
+                <button type="submit" class="btn btn--primary" id="modal-submit-btn">Simpan Data</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGIKA UTAMA JAVASCRIPT UNTUK FITUR CRUD & NAVIGASI ---
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Elemen Utama
+            const navLinks = document.querySelectorAll('.nav-link[data-target]');
+            const contentItems = document.querySelectorAll('.content-item');
+            const pageTitle = document.getElementById('page-title');
+            const dropdownToggle = document.querySelector('.nav-link--dropdown');
+            const dropdownMenu = document.querySelector('.dropdown__menu');
+            const dropdownIcon = document.querySelector('.dropdown-icon');
+
+            // 2. Elemen Modal
+            const modal = document.getElementById('data-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const formFieldsContainer = document.getElementById('form-fields');
+            const form = document.getElementById('data-form');
+            const closeBtn = document.querySelector('.modal__close-btn');
+
+            // 3. Template Form (Sederhana, tapi efektif)
+            const formTemplates = {
+                siswa: `
+                    <div class="form-group"><label for="siswa-nis">NIS:</label><input type="text" id="siswa-nis" name="nis" required></div>
+                    <div class="form-group"><label for="siswa-nama">Nama Siswa:</label><input type="text" id="siswa-nama" name="nama" required></div>
+                    <div class="form-group"><label for="siswa-kelas">Kelas:</label><input type="text" id="siswa-kelas" name="kelas" required></div>
+                    <div class="form-group"><label for="siswa-jurusan">Jurusan:</label><input type="text" id="siswa-jurusan" name="jurusan" required></div>
+                `,
+                kelas: `
+                    <div class="form-group"><label for="kelas-nama">Nama Kelas:</label><input type="text" id="kelas-nama" name="nama" required></div>
+                    <div class="form-group"><label for="kelas-tingkat">Tingkat:</label><input type="text" id="kelas-tingkat" name="tingkat" required></div>
+                    <div class="form-group"><label for="kelas-wali">Wali Kelas:</label><input type="text" id="kelas-wali" name="wali" required></div>
+                `,
+                jurusan: `
+                    <div class="form-group"><label for="jurusan-kode">Kode Jurusan:</label><input type="text" id="jurusan-kode" name="kode" required></div>
+                    <div class="form-group"><label for="jurusan-nama">Nama Jurusan:</label><input type="text" id="jurusan-nama" name="nama" required></div>
+                `
+            };
+            
+            // --- Logika Navigasi ---
+            function setActiveContent(targetId, title) {
+                contentItems.forEach(item => item.classList.remove('active-content'));
+                document.getElementById(`${targetId}-content`).classList.add('active-content');
+                pageTitle.textContent = title;
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('data-target');
+                    
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active', 'active-data'));
+                    
+                    if (target === 'beranda') {
+                        this.classList.add('active');
+                        dropdownToggle.classList.remove('active');
+                        dropdownMenu.classList.remove('show-menu');
+                        dropdownIcon.classList.remove('fa-chevron-up');
+                        dropdownIcon.classList.add('fa-chevron-down');
+                    } else if (target !== 'data') {
+                        this.classList.add('active-data');
+                        dropdownToggle.classList.add('active');
+                        dropdownIcon.classList.remove('fa-chevron-down');
+                        dropdownIcon.classList.add('fa-chevron-up');
+                    }
+                    
+                    let title = 'Dashboard Admin';
+                    switch(target) {
+                        case 'siswa': title = 'Kelola Data Siswa'; break;
+                        case 'kelas': title = 'Kelola Data Kelas'; break;
+                        case 'jurusan': title = 'Kelola Data Jurusan'; break;
+                    }
+                    if (target !== 'data') setActiveContent(target, title);
+                });
+            });
+
+            dropdownToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                this.classList.toggle('active');
+                dropdownMenu.classList.toggle('show-menu');
+                dropdownIcon.classList.toggle('fa-chevron-up');
+                dropdownIcon.classList.toggle('fa-chevron-down');
+            });
+
+            // --- Logika CRUD (Tambah, Edit, Hapus) ---
+
+            document.addEventListener('click', function(e) {
+                const target = e.target.closest('.btn--primary, .btn--edit, .btn--delete');
+                if (!target) return;
+
+                const dataType = target.getAttribute('data-datatype');
+                const mode = target.getAttribute('data-mode');
+
+                if (mode === 'tambah' || mode === 'edit') {
+                    // 1. Setup Modal untuk Tambah atau Edit
+                    modalTitle.textContent = (mode === 'tambah' ? 'Tambah Data ' : 'Edit Data ') + dataType.charAt(0).toUpperCase() + dataType.slice(1);
+                    formFieldsContainer.innerHTML = formTemplates[dataType];
+                    form.setAttribute('data-mode', mode);
+                    form.setAttribute('data-datatype', dataType);
+                    
+                    // 2. Isi Form jika mode 'edit'
+                    if (mode === 'edit') {
+                        const row = target.closest('tr');
+                        form.setAttribute('data-id', row.getAttribute('data-id'));
+                        
+                        function fillInput(id, attrName) {
+                            const input = document.getElementById(id);
+                            if (input) input.value = row.getAttribute('data-' + attrName);
+                        }
+
+                        // Mapping data baris ke input form
+                        if (dataType === 'siswa') {
+                            fillInput('siswa-nis', 'nis');
+                            fillInput('siswa-nama', 'nama');
+                            fillInput('siswa-kelas', 'kelas');
+                            fillInput('siswa-jurusan', 'jurusan');
+                        } else if (dataType === 'kelas') {
+                            fillInput('kelas-nama', 'nama');
+                            fillInput('kelas-tingkat', 'tingkat');
+                            fillInput('kelas-wali', 'wali');
+                        } else if (dataType === 'jurusan') {
+                            fillInput('jurusan-kode', 'kode');
+                            fillInput('jurusan-nama', 'nama');
+                        }
+                    } else {
+                        form.reset(); // Kosongkan form jika mode Tambah
+                    }
+
+                    modal.style.display = 'flex';
+
+                } else if (target.classList.contains('btn--delete')) {
+                    // Logika Hapus
+                    const row = target.closest('tr');
+                    const id = row.getAttribute('data-id');
+                    const konfirmasi = confirm(`Apakah Anda yakin ingin menghapus data ${dataType} dengan ID: ${id}?`);
+                    if (konfirmasi) {
+                        alert(`Data ${dataType} dengan ID ${id} berhasil dihapus (simulasi).`);
+                        row.remove(); // Hapus baris dari DOM
+                    }
+                }
+            });
+
+            // Logika Submit Form 
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const mode = form.getAttribute('data-mode');
+                const dataType = form.getAttribute('data-datatype');
+                
+                // Di sini Anda akan mengirim data ke server menggunakan AJAX/Fetch API
+                alert(`Data ${dataType} berhasil di${mode === 'tambah' ? 'tambahkan' : 'perbarui'} (simulasi).`);
+                
+                modal.style.display = 'none'; 
+                form.reset();
+            });
+
+            // Tutup Modal
+            closeBtn.onclick = () => modal.style.display = 'none';
+            window.onclick = (event) => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            };
+        });
+    </script>
+</body>
+</html>
